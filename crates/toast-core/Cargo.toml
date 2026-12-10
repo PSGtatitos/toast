@@ -1,0 +1,12 @@
+[package]
+name = "toast-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Platform-neutral domain types and services for Toast Launcher"
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true
