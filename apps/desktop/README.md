@@ -1,9 +1,21 @@
 # Toast Launcher desktop app
 
-The desktop shell will be added after the Linux packaging and WebView support
-spike. Planned stack: Tauri + React/TypeScript, with a narrow typed command
-boundary to the Rust domain and platform adapters.
+The first desktop prototype is a Tauri + React/TypeScript dashboard connected
+to the Rust installation finder. It shows local Steam and Epic installs and is
+read-only: no game-process access, injection, online-game modifications, or
+anti-cheat bypasses.
 
-Initial product work is read-only: installation discovery, preset data, and
-Workshop map organization. No game-process access, injection, online-game
-modifications, or anti-cheat bypasses.
+## Run
+
+From this directory:
+
+```sh
+npm install
+npm run tauri dev
+```
+
+On Linux, Tauri's system build dependencies and WebKitGTK development package
+must be installed. See the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+The `npm run build` script builds the frontend independently. The Rust desktop
+shell invokes the `scan_installations` command in `src-tauri/src/lib.rs`.
